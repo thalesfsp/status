@@ -13,16 +13,16 @@ type Status string
 const (
 	None Status = "none"
 
-	// Common on configuration.
+	// Enabled indicates that a configuration is turned on.
 	Enabled  Status = "enabled"
 	Disabled Status = "disabled"
 
-	// Common on displaying.
+	// Active indicates an item is active.
 	Active   Status = "active"
 	Hidden   Status = "hidden"
 	Inactive Status = "inactive"
 
-	// Common on CRUD.
+	// Counted indicates that a count was completed.
 	Counted   Status = "counted"
 	Created   Status = "created"
 	Deleted   Status = "deleted"
@@ -30,7 +30,7 @@ const (
 	Retrieved Status = "retrieved"
 	Updated   Status = "updated"
 
-	// Common on state machines.
+	// Canceled indicates that an operation was called off.
 	Canceled    Status = "canceled"
 	Completed   Status = "completed"
 	Done        Status = "done"
@@ -40,36 +40,36 @@ const (
 	Runnning    Status = "running"
 	Stopped     Status = "stopped"
 
-	// Common for message brokers (pubsub).
+	// Emitted indicates that a message was emitted.
 	Emitted    Status = "emitted"
 	Notified   Status = "notified"
 	Published  Status = "published"
 	Received   Status = "received"
 	Subscribed Status = "subscribed"
 
-	// Metrics.
+	// Retried indicates that an operation was attempted again.
 	Retried   Status = "retried"
 	Succeeded Status = "succeeded"
 	Total     Status = "total"
 
-	// Errors.
+	// Invalid indicates that an input or state is invalid.
 	Invalid  Status = "invalid"
 	Missing  Status = "missed"
 	NotFound Status = "not found"
 	Required Status = "required"
 
-	// Connection.
+	// Connected indicates that a connection is established.
 	Connected    Status = "connected"
 	Disconnected Status = "disconnected"
 	Offline      Status = "offline"
 	Online       Status = "online"
 
-	// Instantiation.
+	// Instantiated indicates that an instance has been created.
 	Instantiated   Status = "instantiated"
 	Setup          Status = "setup"
 	Uninstantiated Status = "not instantiated"
 
-	// ETL
+	// Converted indicates that data conversion completed.
 	Converted   Status = "converted"
 	Exported    Status = "exported"
 	Extracted   Status = "extracted"
@@ -81,7 +81,7 @@ const (
 	Started     Status = "started"
 	Transformed Status = "transformed"
 
-	// Common on authentication.
+	// Authenticated indicates that an identity was verified.
 	Authenticated   Status = "authenticated"
 	Authentication  Status = "authentication"
 	Authorization   Status = "authorization"
@@ -89,7 +89,7 @@ const (
 	Unauthenticated Status = "unauthenticated"
 	Unauthorized    Status = "unauthorized"
 
-	// Common on authorization.
+	// Approved indicates that approval was granted.
 	Approved Status = "approved"
 	Denied   Status = "denied"
 	Granted  Status = "granted"
@@ -103,7 +103,7 @@ const (
 // Methods.
 //////
 
-// Implement the Stringer interface.
+// String returns the status text.
 func (s Status) String() string {
 	return string(s)
 }

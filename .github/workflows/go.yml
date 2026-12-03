@@ -25,14 +25,8 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v3
         with:
-          go-version: 1.20.2
+          go-version: '1.27.4'
           cache: true
 
-      - name: Setup golangci-lint
-        uses: golangci/golangci-lint-action@v3.1.0
-        with:
-          version: v1.51.2
-          args: --timeout 10m -v -c .golangci.yml
-
-      - name: Test
-        run: make test coverage
+      - name: Lint, test and report coverage
+        run: make ci
