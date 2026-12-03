@@ -3,25 +3,27 @@
 ###
 
 PROJECT_FULL_NAME := status
+GOLANGCI_VERSION := v2.15.0
+CI_TARGETS := lint test coverage
 
 HAS_GODOC := $(shell command -v godoc;)
-HAS_GOLANGCI := $(shell command -v golangci-lint;)
 HAS_DOCKER_COMPOSE := $(shell command -v docker-compose;)
 
 default: ci
+
+.NOTPARALLEL:
 
 ###
 # Entries.
 ###
 
-ci: lint test coverage
+ci: $(CI_TARGETS)
 
-coverage:
+coverage: test
 	@go tool cover -func=coverage.out && echo "Coverage OK"
 
 deps:
 	@go install golang.org/x/tools/cmd/godoc@latest
-	@go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.51.2
 
 doc:
 ifndef HAS_GODOC
@@ -32,11 +34,7 @@ endif
 	@godoc -http :6060
 
 lint:
-ifndef HAS_GOLANGCI
-	@echo "Could not find golangci-list, installing it and any other missing tool(s)"
-	@make deps
-endif
-	@golangci-lint run -v -c .golangci.yml && echo "Lint OK"
+	@go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_VERSION) run --timeout 10m -v -c .golangci.yml && echo "Lint OK"
 
 test:
 	@ENVIRONMENT="testing" go test -timeout 30s -short -v -race -cover -coverprofile=coverage.out ./... && echo "Test OK"
